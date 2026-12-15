@@ -133,15 +133,15 @@ header.open .mb{background:var(--tint)}
 @keyframes gust{0%,58%{transform:rotate(0) translateX(0)}60%{transform:rotate(2.6deg) translateX(3px)}63%{transform:rotate(-2.4deg) translateX(-3px)}66%{transform:rotate(1.9deg) translateX(2px)}69%{transform:rotate(-1.1deg) translateX(-1px)}72%{transform:rotate(.4deg) translateX(0)}75%,100%{transform:rotate(0) translateX(0)}}
 @keyframes wind{0%{transform:rotate(-1.4deg) translateY(0)}18%{transform:rotate(1deg) translateY(-3px)}36%{transform:rotate(-.8deg) translateY(-1px)}54%{transform:rotate(.3deg) translateY(0)}58%{transform:rotate(3deg) translateX(3px)}61%{transform:rotate(-2.6deg) translateX(-4px)}64%{transform:rotate(2deg) translateX(3px)}67%{transform:rotate(-1.2deg) translateX(-1px)}70%{transform:rotate(.5deg) translateX(0)}74%,100%{transform:rotate(-1.4deg) translateY(0)}}
 
-.fh{transform-box:fill-box;transform-origin:50% 88%;animation:petalA 6.4s ease-in-out infinite}
-.fh0{animation:petalA 6.2s ease-in-out -.4s infinite}
-.fh1{animation:petalB 7.1s ease-in-out -2.1s infinite}
-.fh2{animation:petalC 6.7s ease-in-out -3.4s infinite}
-.fh3{animation:petalB 7.6s ease-in-out -1.3s infinite}
+.fh{transform-box:fill-box;transform-origin:50% 92%;animation:petalA 7.2s cubic-bezier(.45,.05,.55,.95) infinite}
+.fh0{animation:petalA 7.2s cubic-bezier(.45,.05,.55,.95) -.4s infinite}
+.fh1{animation:petalB 8.4s cubic-bezier(.45,.05,.55,.95) -2.1s infinite}
+.fh2{animation:petalC 6.6s cubic-bezier(.45,.05,.55,.95) -3.4s infinite}
+.fh3{animation:petalB 9.1s cubic-bezier(.45,.05,.55,.95) -1.3s infinite}
 .fh4{animation:petalA 6.4s ease-in-out -4.6s infinite}
-@keyframes petalA{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-@keyframes petalB{0%,100%{transform:rotate(4.5deg)}50%{transform:rotate(-4.5deg)}}
-@keyframes petalC{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}50%{transform:rotate(calc(var(--a) * 1deg))}}
+@keyframes petalA{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@keyframes petalB{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-8deg)}}
+@keyframes petalC{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @media (prefers-reduced-motion:reduce){.fh{animation:none}}
 .pic svg,.dpic svg,.ci .th svg{transform-origin:50% 96%}
 .big svg{transform-origin:50% 96%;animation:rise 1s ease both}
