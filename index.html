@@ -129,13 +129,20 @@ header.open .mb{background:var(--tint)}
 @keyframes g2{0%,100%{transform:skewX(5deg) scaleY(.85)}50%{transform:skewX(-5deg) scaleY(.92)}}
 .btns,.cta{padding-bottom:6px}.dbody .buy,.cfoot .buy{margin:8px 0 6px}
 
-.spwrap{position:absolute;inset:0;pointer-events:none;transform-origin:50% 100%;animation:gust 5s ease-in-out 1.4s infinite}
+.spwrap{position:absolute;inset:0;pointer-events:none}
 @keyframes gust{0%,58%{transform:rotate(0) translateX(0)}60%{transform:rotate(2.6deg) translateX(3px)}63%{transform:rotate(-2.4deg) translateX(-3px)}66%{transform:rotate(1.9deg) translateX(2px)}69%{transform:rotate(-1.1deg) translateX(-1px)}72%{transform:rotate(.4deg) translateX(0)}75%,100%{transform:rotate(0) translateX(0)}}
 @keyframes wind{0%{transform:rotate(-1.4deg) translateY(0)}18%{transform:rotate(1deg) translateY(-3px)}36%{transform:rotate(-.8deg) translateY(-1px)}54%{transform:rotate(.3deg) translateY(0)}58%{transform:rotate(3deg) translateX(3px)}61%{transform:rotate(-2.6deg) translateX(-4px)}64%{transform:rotate(2deg) translateX(3px)}67%{transform:rotate(-1.2deg) translateX(-1px)}70%{transform:rotate(.5deg) translateX(0)}74%,100%{transform:rotate(-1.4deg) translateY(0)}}
-@media (prefers-reduced-motion:reduce){.spwrap{animation:none}}
 
-.pic svg,.dpic svg,.ci .th svg{transform-origin:50% 96%;animation:wind 5s ease-in-out infinite}
-.big svg{transform-origin:50% 96%;animation:rise 1s ease both,wind 5s ease-in-out 1.2s infinite}
+.fh{transform-box:fill-box;transform-origin:50% 88%;animation:petal 6s ease-in-out infinite}
+.fh0{--a:6;animation-duration:6.2s;animation-delay:-.4s}
+.fh1{--a:-4.6;animation-duration:7.1s;animation-delay:-2.1s}
+.fh2{--a:3.8;animation-duration:6.7s;animation-delay:-3.4s}
+.fh3{--a:-5.4;animation-duration:7.6s;animation-delay:-1.3s}
+.fh4{--a:4.8;animation-duration:6.4s;animation-delay:-4.6s}
+@keyframes petal{0%,100%{transform:rotate(calc(var(--a) * -1deg))}50%{transform:rotate(calc(var(--a) * 1deg))}}
+@media (prefers-reduced-motion:reduce){.fh{animation:none}}
+.pic svg,.dpic svg,.ci .th svg{transform-origin:50% 96%}
+.big svg{transform-origin:50% 96%;animation:rise 1s ease both}
 .card:nth-child(3n+2) .pic svg{animation-delay:-1.8s}
 .card:nth-child(3n) .pic svg{animation-delay:-3.6s}
 .ci:nth-child(2n) .th svg{animation-delay:-2.5s}
@@ -210,7 +217,7 @@ peony:function(c){return pet(10,10,12,11,c[0])+pet(8,9,10,7,c[1],15)+pet(6,7,8,3
 function art(t){var X=[52,102,150,198,248],Y=[84,58,44,60,86],S=[1,1.15,1.3,1.15,1],st="",hd="",P=PAL[t];
 for(var i=0;i<5;i++){var yy=Y[i]+(t=="lav"?48:t=="tulip"?18:0),c=P[i%P.length];
 st+='<path d="M150 214Q'+((150+X[i])/2)+' '+(yy+70)+' '+X[i]+' '+yy+'" fill="none" stroke="#2f6b4f" stroke-width="4" stroke-linecap="round"/>';
-hd+='<g transform="translate('+X[i]+' '+yy+') scale('+S[i]+')">'+HEAD[t](c)+'</g>'}
+hd+='<g transform="translate('+X[i]+' '+yy+') scale('+S[i]+')"><g class="fh fh'+i+'">'+HEAD[t](c)+'</g></g>'}
 var lv='<ellipse cx="112" cy="150" rx="26" ry="8" fill="#3d8b63" transform="rotate(-30 112 150)"/><ellipse cx="188" cy="150" rx="26" ry="8" fill="#3d8b63" transform="rotate(30 188 150)"/>';
 var pp='<path d="M92 140L208 140L184 216L116 216Z" fill="#fff" opacity=".9"/><path d="M92 140L150 162L208 140" fill="none" stroke="#e8d3dc" stroke-width="2"/><path d="M150 178l-14-9v18zM150 178l14-9v18z" fill="#c2255c"/>';
 return '<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">'+st+lv+pp+hd+'</svg>'}
