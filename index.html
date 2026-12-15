@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system
 h1,h2,h3{font-family:"Reem Kufi","Tajawal",sans-serif;margin:0;line-height:1.25}
 html{scroll-behavior:smooth}[id]{scroll-margin-top:120px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 86%,transparent),color-mix(in srgb,var(--bg) 68%,transparent));-webkit-backdrop-filter:blur(16px) saturate(1.18);backdrop-filter:blur(16px) saturate(1.18);border-bottom:1px solid color-mix(in srgb,var(--main) 22%,transparent);box-shadow:0 1px 0 color-mix(in srgb,var(--bg) 60%,transparent) inset,0 8px 22px -16px color-mix(in srgb,var(--main) 70%,transparent)}
 .bar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 6px;max-width:1100px;margin:auto}
 nav{max-width:1100px;margin:auto;padding:0 20px 10px;display:flex;gap:8px;overflow-x:auto}
 nav a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:6px 16px;border-radius:999px;font-weight:500;border:1px solid transparent}
@@ -89,6 +89,7 @@ footer{text-align:center;color:var(--muted);padding:24px 20px 40px;border-top:1p
 .vt{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:8px 14px;font-size:.9rem;display:none}
 .m dialog{max-width:92vw}.m .hero{flex-direction:column;align-items:flex-start;padding:24px 20px;min-height:0}.m .hero .big,.m .rail{display:none}.m .nm{font-size:5rem}.m .hero h1{font-size:2.1rem}.m .cta{flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){.nm .bl,.cue span{animation:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header{background:var(--bg)}}
 .bar{padding:10px 20px;gap:16px}
 .bar nav{flex:1;max-width:none;margin:0;padding:0;align-items:center}
 .bar nav .cart{margin-inline-start:auto;flex:none}
