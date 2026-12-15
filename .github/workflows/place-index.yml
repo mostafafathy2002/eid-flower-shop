@@ -1,0 +1,19 @@
+name: place-index
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Place new index.html
+        run: |
+          git config user.name "mostafafathy2002"
+          git config user.email "mostafafathy2002@users.noreply.github.com"
+          git mv -f 1-v18.html index.html
+          git rm -f .github/workflows/place-index.yml
+          git commit -m "Place new index.html"
+          git push
