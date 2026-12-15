@@ -95,11 +95,11 @@ footer{text-align:center;color:var(--muted);padding:24px 20px 40px;border-top:1p
 .nm{display:inline-flex;align-items:center;gap:.1em}
 .nm .bl{position:static;margin:0;top:auto;left:auto;width:.8em;height:.8em;flex:none}
 .nm .w{position:relative;display:inline-block}
-.sp{position:absolute;top:-.05em;overflow:visible;transform-origin:50% 100%;animation:sprout .9s cubic-bezier(.2,.8,.2,1) both}
-.s1{left:78%;width:.3em;height:.5em;animation-delay:1.1s}
-.s2{left:50%;width:.26em;height:.42em;animation-delay:1.3s}
-.s3{left:24%;width:.3em;height:.52em;animation-delay:1.5s}
-.s4{left:2%;width:.24em;height:.4em;animation-delay:1.7s}
+.sp{position:absolute;overflow:visible;transform-origin:50% 100%;animation:sprout .9s cubic-bezier(.2,.8,.2,1) both}
+.s1{left:74%;bottom:.59em;width:.22em;height:.36em;animation-delay:1.1s}
+.s2{left:61%;bottom:.31em;width:.20em;height:.33em;animation-delay:1.3s}
+.s3{left:41%;bottom:.27em;width:.20em;height:.33em;animation-delay:1.5s}
+.s4{left:13%;bottom:.21em;width:.18em;height:.30em;animation-delay:1.7s}
 @keyframes sprout{from{transform:scaleY(0);opacity:0}}
 @media (prefers-reduced-motion:reduce){.sp{animation:none}}
 .mb{display:none;background:transparent;border:1px solid var(--line);border-radius:12px;padding:5px 7px}
@@ -255,17 +255,7 @@ addEventListener("resize",function(){HD.classList.remove("open")});
 var L=document.querySelectorAll("nav a,.rail a");var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)L.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id)})})},{rootMargin:"-40% 0px -55% 0px"});["home","products","about","contact"].forEach(function(i){io.observe($(i))});
 $("dbuy").onclick=function(){buy(cur);$("dlg").close()};
 $("dlg").addEventListener("click",function(e){if(e.target===$("dlg"))$("dlg").close()});
-function root(){var S=document.querySelectorAll(".nm .w .sp");function go(){S.forEach(function(s){s.classList.add("go")})}
-try{var w=document.querySelector(".nm .w");if(!w)return;
-
-var p=document.createElement("i");p.style.cssText="display:inline-block;width:0;height:0";w.appendChild(p);
-var r=w.getBoundingClientRect(),pr=p.getBoundingClientRect(),sc=(w.offsetHeight?r.height/w.offsetHeight:1)||1,by=(pr.top-r.top)/sc;w.removeChild(p);
-var F=parseFloat(getComputedStyle(w).fontSize),txt="عيد",font="700 "+F+"px 'Aref Ruqaa','Reem Kufi',serif";
-var c=document.createElement("canvas"),x=c.getContext("2d");x.font=font;x.direction="rtl";var W=Math.ceil(x.measureText(txt).width),H=Math.ceil(by+F*.6);
-c.width=W;c.height=H;x.font=font;x.direction="rtl";x.textAlign="right";x.textBaseline="alphabetic";x.fillText(txt,W,by);
-var d=x.getImageData(0,0,W,H).data,top=[],i,j;for(i=0;i<W;i++){top[i]=-1;for(j=0;j<H;j++){if(d[(j*W+i)*4+3]>110){top[i]=j;break}}}
-var spanW=w.getBoundingClientRect().width/sc,X=[.20,.42,.64,.86],SZ=[.20,.24,.22,.18],HT=[.34,.40,.36,.30];
-S.forEach(function(s,k){if(k>=X.length){s.style.display="none";return}var cx=Math.round(X[k]*W),best=-1,q=Math.round(W*.09),a;for(a=Math.max(0,cx-q);a<Math.min(W,cx+q);a++){if(top[a]>=0&&(best<0||top[a]<top[best]))best=a}if(best<0)return;var sw=SZ[k],so=HT[k];s.style.width=sw+"em";s.style.height=(so*82/70)+"em";s.style.left=(((best/W)*spanW)/F-sw/2)+"em";s.style.top=(top[best]/F+.03-so)+"em"})}catch(e){}go()}
+function root(){var S=document.querySelectorAll(".nm .w .sp");S.forEach(function(s){s.classList.add("go")})}
 if(document.fonts&&document.fonts.load){document.fonts.load("700 100px 'Aref Ruqaa'").then(root,root)}else root();
 
 </script>
