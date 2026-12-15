@@ -128,8 +128,14 @@ header.open .mb{background:var(--tint)}
 @keyframes g1{0%,100%{transform:skewX(-6deg) scaleY(1)}50%{transform:skewX(6deg) scaleY(.96)}}
 @keyframes g2{0%,100%{transform:skewX(5deg) scaleY(.85)}50%{transform:skewX(-5deg) scaleY(.92)}}
 .btns,.cta{padding-bottom:6px}.dbody .buy,.cfoot .buy{margin:8px 0 6px}
-.pic svg,.dpic svg,.ci .th svg{transform-origin:50% 96%;animation:flowerSway 7.5s ease-in-out infinite}
-.big svg{transform-origin:50% 96%;animation:rise 1s ease both,flowerSway 8.5s ease-in-out 1s infinite}
+
+.spwrap{position:absolute;inset:0;pointer-events:none;transform-origin:50% 100%;animation:gust 5s ease-in-out 1.4s infinite}
+@keyframes gust{0%,58%{transform:rotate(0) translateX(0)}60%{transform:rotate(2.6deg) translateX(3px)}63%{transform:rotate(-2.4deg) translateX(-3px)}66%{transform:rotate(1.9deg) translateX(2px)}69%{transform:rotate(-1.1deg) translateX(-1px)}72%{transform:rotate(.4deg) translateX(0)}75%,100%{transform:rotate(0) translateX(0)}}
+@keyframes wind{0%{transform:rotate(-1.4deg) translateY(0)}18%{transform:rotate(1deg) translateY(-3px)}36%{transform:rotate(-.8deg) translateY(-1px)}54%{transform:rotate(.3deg) translateY(0)}58%{transform:rotate(3deg) translateX(3px)}61%{transform:rotate(-2.6deg) translateX(-4px)}64%{transform:rotate(2deg) translateX(3px)}67%{transform:rotate(-1.2deg) translateX(-1px)}70%{transform:rotate(.5deg) translateX(0)}74%,100%{transform:rotate(-1.4deg) translateY(0)}}
+@media (prefers-reduced-motion:reduce){.spwrap{animation:none}}
+
+.pic svg,.dpic svg,.ci .th svg{transform-origin:50% 96%;animation:wind 5s ease-in-out infinite}
+.big svg{transform-origin:50% 96%;animation:rise 1s ease both,wind 5s ease-in-out 1.2s infinite}
 .card:nth-child(3n+2) .pic svg{animation-delay:-1.8s}
 .card:nth-child(3n) .pic svg{animation-delay:-3.6s}
 .ci:nth-child(2n) .th svg{animation-delay:-2.5s}
@@ -242,13 +248,15 @@ $("dbuy").onclick=function(){buy(cur);$("dlg").close()};
 $("dlg").addEventListener("click",function(e){if(e.target===$("dlg"))$("dlg").close()});
 function root(){var S=document.querySelectorAll(".nm .w .sp");function go(){S.forEach(function(s){s.classList.add("go")})}
 try{var w=document.querySelector(".nm .w");if(!w)return;
+if(!w.querySelector(".spwrap")){var wr=document.createElement("span");wr.className="spwrap";var sl=w.querySelectorAll(".sp");for(var zz=0;zz<sl.length;zz++)wr.appendChild(sl[zz]);w.appendChild(wr)}
 var p=document.createElement("i");p.style.cssText="display:inline-block;width:0;height:0";w.appendChild(p);
 var r=w.getBoundingClientRect(),pr=p.getBoundingClientRect(),sc=(w.offsetHeight?r.height/w.offsetHeight:1)||1,by=(pr.top-r.top)/sc;w.removeChild(p);
 var F=parseFloat(getComputedStyle(w).fontSize),txt="عيد",font="700 "+F+"px 'Aref Ruqaa','Reem Kufi',serif";
 var c=document.createElement("canvas"),x=c.getContext("2d");x.font=font;x.direction="rtl";var W=Math.ceil(x.measureText(txt).width),H=Math.ceil(by+F*.6);
 c.width=W;c.height=H;x.font=font;x.direction="rtl";x.textAlign="right";x.textBaseline="alphabetic";x.fillText(txt,W,by);
 var d=x.getImageData(0,0,W,H).data,top=[],i,j;for(i=0;i<W;i++){top[i]=-1;for(j=0;j<H;j++){if(d[(j*W+i)*4+3]>110){top[i]=j;break}}}
-var T=[.9,.64,.38,.12];S.forEach(function(s,k){var cx=Math.round(T[k]*W),best=-1,q=Math.round(W*.07),a;for(a=Math.max(0,cx-q);a<Math.min(W,cx+q);a++){if(top[a]>=0&&(best<0||top[a]<top[best]))best=a}if(best<0)return;var sw=k%2?.36:.43,so=k%2?.5:.6;s.style.width=sw+"em";s.style.height=(so*82/70)+"em";s.style.left=(best/F-sw/2)+"em";s.style.top=(top[best]/F+.06-so)+"em"})}catch(e){}go()}
+var spanW=w.getBoundingClientRect().width/sc,X=[.16,.44,.72],SZ=[.30,.36,.28],HT=[.55,.64,.50];
+S.forEach(function(s,k){if(k>=X.length){s.style.display="none";return}var cx=Math.round(X[k]*W),best=-1,q=Math.round(W*.09),a;for(a=Math.max(0,cx-q);a<Math.min(W,cx+q);a++){if(top[a]>=0&&(best<0||top[a]<top[best]))best=a}if(best<0)return;var sw=SZ[k],so=HT[k];s.style.width=sw+"em";s.style.height=(so*82/70)+"em";s.style.left=(((best/W)*spanW)/F-sw/2)+"em";s.style.top=(top[best]/F+.10-so)+"em"})}catch(e){}go()}
 if(document.fonts&&document.fonts.load){document.fonts.load("700 100px 'Aref Ruqaa'").then(root,root)}else root();
 
 </script>
