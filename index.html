@@ -111,9 +111,9 @@ header.open .mb{background:var(--tint)}
 .m .bar nav a{padding:12px 16px;font-size:1.05rem}
 @keyframes slide{from{opacity:0;transform:translateX(24px)}}
 @media (prefers-reduced-motion:reduce){.m header.open .bar nav{animation:none}}
-.sp{animation:none;opacity:0;transform-origin:50% 85.4%}
+.sp{animation:sway 5s ease-in-out infinite;opacity:1;transform-origin:50% 100%}
 .sp.s1{--r:-24deg;--d:.3s}.sp.s2{--r:16deg;--d:.4s}.sp.s3{--r:-12deg;--d:.5s}.sp.s4{--r:22deg;--d:.6s}
-.sp.go{animation:grow .7s cubic-bezier(.22,.9,.3,1) var(--d) both,sway 5s ease-in-out calc(var(--d) + .7s) infinite}
+.sp.go{animation:sway 5s ease-in-out infinite}
 @keyframes grow{from{transform:rotate(var(--r)) scale(0);opacity:0}to{transform:rotate(var(--r)) scale(1);opacity:1}}
 @keyframes sway{0%,100%{transform:rotate(var(--r))}25%{transform:rotate(calc(var(--r) + 5deg))}75%{transform:rotate(calc(var(--r) - 5deg))}}
 @media (prefers-reduced-motion:reduce){.sp.go{animation:none;opacity:1;transform:rotate(var(--r))}}
@@ -133,13 +133,15 @@ header.open .mb{background:var(--tint)}
 @keyframes gust{0%,58%{transform:rotate(0) translateX(0)}60%{transform:rotate(2.6deg) translateX(3px)}63%{transform:rotate(-2.4deg) translateX(-3px)}66%{transform:rotate(1.9deg) translateX(2px)}69%{transform:rotate(-1.1deg) translateX(-1px)}72%{transform:rotate(.4deg) translateX(0)}75%,100%{transform:rotate(0) translateX(0)}}
 @keyframes wind{0%{transform:rotate(-1.4deg) translateY(0)}18%{transform:rotate(1deg) translateY(-3px)}36%{transform:rotate(-.8deg) translateY(-1px)}54%{transform:rotate(.3deg) translateY(0)}58%{transform:rotate(3deg) translateX(3px)}61%{transform:rotate(-2.6deg) translateX(-4px)}64%{transform:rotate(2deg) translateX(3px)}67%{transform:rotate(-1.2deg) translateX(-1px)}70%{transform:rotate(.5deg) translateX(0)}74%,100%{transform:rotate(-1.4deg) translateY(0)}}
 
-.fh{transform-box:fill-box;transform-origin:50% 88%;animation:petal 6s ease-in-out infinite}
-.fh0{--a:6;animation-duration:6.2s;animation-delay:-.4s}
-.fh1{--a:-4.6;animation-duration:7.1s;animation-delay:-2.1s}
-.fh2{--a:3.8;animation-duration:6.7s;animation-delay:-3.4s}
-.fh3{--a:-5.4;animation-duration:7.6s;animation-delay:-1.3s}
-.fh4{--a:4.8;animation-duration:6.4s;animation-delay:-4.6s}
-@keyframes petal{0%,100%{transform:rotate(calc(var(--a) * -1deg))}50%{transform:rotate(calc(var(--a) * 1deg))}}
+.fh{transform-box:fill-box;transform-origin:50% 88%;animation:petalA 6.4s ease-in-out infinite}
+.fh0{animation:petalA 6.2s ease-in-out -.4s infinite}
+.fh1{animation:petalB 7.1s ease-in-out -2.1s infinite}
+.fh2{animation:petalC 6.7s ease-in-out -3.4s infinite}
+.fh3{animation:petalB 7.6s ease-in-out -1.3s infinite}
+.fh4{animation:petalA 6.4s ease-in-out -4.6s infinite}
+@keyframes petalA{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes petalB{0%,100%{transform:rotate(4.5deg)}50%{transform:rotate(-4.5deg)}}
+@keyframes petalC{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}50%{transform:rotate(calc(var(--a) * 1deg))}}
 @media (prefers-reduced-motion:reduce){.fh{animation:none}}
 .pic svg,.dpic svg,.ci .th svg{transform-origin:50% 96%}
 .big svg{transform-origin:50% 96%;animation:rise 1s ease both}
@@ -255,15 +257,15 @@ $("dbuy").onclick=function(){buy(cur);$("dlg").close()};
 $("dlg").addEventListener("click",function(e){if(e.target===$("dlg"))$("dlg").close()});
 function root(){var S=document.querySelectorAll(".nm .w .sp");function go(){S.forEach(function(s){s.classList.add("go")})}
 try{var w=document.querySelector(".nm .w");if(!w)return;
-if(!w.querySelector(".spwrap")){var wr=document.createElement("span");wr.className="spwrap";var sl=w.querySelectorAll(".sp");for(var zz=0;zz<sl.length;zz++)wr.appendChild(sl[zz]);w.appendChild(wr)}
+
 var p=document.createElement("i");p.style.cssText="display:inline-block;width:0;height:0";w.appendChild(p);
 var r=w.getBoundingClientRect(),pr=p.getBoundingClientRect(),sc=(w.offsetHeight?r.height/w.offsetHeight:1)||1,by=(pr.top-r.top)/sc;w.removeChild(p);
 var F=parseFloat(getComputedStyle(w).fontSize),txt="عيد",font="700 "+F+"px 'Aref Ruqaa','Reem Kufi',serif";
 var c=document.createElement("canvas"),x=c.getContext("2d");x.font=font;x.direction="rtl";var W=Math.ceil(x.measureText(txt).width),H=Math.ceil(by+F*.6);
 c.width=W;c.height=H;x.font=font;x.direction="rtl";x.textAlign="right";x.textBaseline="alphabetic";x.fillText(txt,W,by);
 var d=x.getImageData(0,0,W,H).data,top=[],i,j;for(i=0;i<W;i++){top[i]=-1;for(j=0;j<H;j++){if(d[(j*W+i)*4+3]>110){top[i]=j;break}}}
-var spanW=w.getBoundingClientRect().width/sc,X=[.16,.44,.72],SZ=[.30,.36,.28],HT=[.55,.64,.50];
-S.forEach(function(s,k){if(k>=X.length){s.style.display="none";return}var cx=Math.round(X[k]*W),best=-1,q=Math.round(W*.09),a;for(a=Math.max(0,cx-q);a<Math.min(W,cx+q);a++){if(top[a]>=0&&(best<0||top[a]<top[best]))best=a}if(best<0)return;var sw=SZ[k],so=HT[k];s.style.width=sw+"em";s.style.height=(so*82/70)+"em";s.style.left=(((best/W)*spanW)/F-sw/2)+"em";s.style.top=(top[best]/F+.10-so)+"em"})}catch(e){}go()}
+var spanW=w.getBoundingClientRect().width/sc,X=[.20,.42,.64,.86],SZ=[.20,.24,.22,.18],HT=[.34,.40,.36,.30];
+S.forEach(function(s,k){if(k>=X.length){s.style.display="none";return}var cx=Math.round(X[k]*W),best=-1,q=Math.round(W*.09),a;for(a=Math.max(0,cx-q);a<Math.min(W,cx+q);a++){if(top[a]>=0&&(best<0||top[a]<top[best]))best=a}if(best<0)return;var sw=SZ[k],so=HT[k];s.style.width=sw+"em";s.style.height=(so*82/70)+"em";s.style.left=(((best/W)*spanW)/F-sw/2)+"em";s.style.top=(top[best]/F+.03-so)+"em"})}catch(e){}go()}
 if(document.fonts&&document.fonts.load){document.fonts.load("700 100px 'Aref Ruqaa'").then(root,root)}else root();
 
 </script>
